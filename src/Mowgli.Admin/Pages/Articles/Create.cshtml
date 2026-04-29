@@ -1,0 +1,72 @@
+﻿@page "/admin/articles/create"
+@model Mowgli.Admin.Pages.Articles.CreateModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Nový článek";
+}
+
+<div class="card">
+    <div class="card-body">
+        <form method="post" id="articleForm">
+            <div class="mb-3">
+                <label asp-for="Input.Title" class="form-label">Název</label>
+                <input asp-for="Input.Title" class="form-control" />
+                <span asp-validation-for="Input.Title" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Annotation" class="form-label">Anotace</label>
+                <textarea asp-for="Input.Annotation" class="form-control" rows="3" maxlength="500" id="annotation"></textarea>
+                <div class="text-muted small text-end"><span id="annotationCount">0</span>/500</div>
+                <span asp-validation-for="Input.Annotation" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Obsah</label>
+                <div id="quillEditor" style="height:320px"></div>
+                <input type="hidden" asp-for="Input.ContentHtml" id="contentHtml" />
+            </div>
+            <div class="mb-3 form-check">
+                <input asp-for="Input.IsPublished" type="checkbox" class="form-check-input" id="isPublished" />
+                <label asp-for="Input.IsPublished" class="form-check-label">Publikovat ihned</label>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary" onclick="submitForm(false)">Uložit jako koncept</button>
+                <button type="button" class="btn btn-primary" onclick="submitForm(true)">Uložit a publikovat</button>
+                <a href="/admin/articles/preview/new" target="_blank" class="btn btn-outline-info">Náhled</a>
+                <a href="/admin/articles" class="btn btn-link">Zpět</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<link href="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.snow.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.js"></script>
+<script>
+    const quill = new Quill('#quillEditor', {
+        theme: 'snow',
+        modules: {
+            toolbar: [
+                ['bold', 'italic', 'underline'],
+                [{ header: [2, 3, false] }],
+                [{ list: 'ordered' }, { list: 'bullet' }],
+                ['link', 'image'],
+                ['clean']
+            ]
+        }
+    });
+
+    const savedContent = document.getElementById('contentHtml').value;
+    if (savedContent) quill.root.innerHTML = savedContent;
+
+    const annotation = document.getElementById('annotation');
+    const counter = document.getElementById('annotationCount');
+    annotation.addEventListener('input', () => counter.textContent = annotation.value.length);
+    counter.textContent = annotation.value.length;
+
+    function submitForm(publish) {
+        document.getElementById('contentHtml').value = quill.root.innerHTML;
+        document.getElementById('isPublished').checked = publish;
+        document.getElementById('articleForm').submit();
+    }
+</script>
+}

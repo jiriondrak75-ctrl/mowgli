@@ -1,0 +1,18 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+
+## Secrets – never commit real config
+appsettings.Production.json
+appsettings.Development.json
+
+## Migrations auto-generated – safe to commit, but keep local secrets out
+# src/*/Migrations/ – keep in VCS
+
+## OS
+.DS_Store
+Thumbs.db

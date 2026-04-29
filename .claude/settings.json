@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet new *)",
+      "Bash(dotnet sln *)",
+      "Bash(dotnet add *)",
+      "Bash(rm src/Mowgli.Core/Class1.cs src/Mowgli.Infrastructure/Class1.cs)",
+      "Bash(mkdir -p src/Mowgli.Core/Entities src/Mowgli.Core/DTOs/Auth src/Mowgli.Core/DTOs/Articles src/Mowgli.Core/DTOs/Users src/Mowgli.Core/Interfaces)",
+      "Bash(dotnet ef *)",
+      "Bash(dotnet tool *)",
+      "Bash(dotnet dotnet-ef *)",
+      "Bash(dotnet build *)",
+      "Bash(dotnet run *)",
+      "Bash(start chrome *)",
+      "Bash(pkill -f \"Mowgli.Admin\")",
+      "Bash(dotnet restore *)",
+      "PowerShell(Stop-Process -Id 19692 -Force -ErrorAction SilentlyContinue)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5001/swagger/index.html)",
+      "PowerShell(Stop-Process -Id 14920 -Force -ErrorAction SilentlyContinue)",
+      "PowerShell($p = Get-NetTCPConnection -LocalPort 5001 -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty OwningProcess; if \\($p\\) { Stop-Process -Id $p -Force; \"Killed PID $p\" } else { \"Nothing on 5001\" })",
+      "PowerShell($p = Get-NetTCPConnection -LocalPort 5001 -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty OwningProcess; if \\($p\\) { Stop-Process -Id $p -Force; \"Killed PID $p\" } else { \"Port 5001 free\" })",
+      "Bash(git -C \"d:/projekty/mowgliApi\" status)",
+      "Bash(git init *)",
+      "Bash(git remote *)",
+      "Bash(git add *)"
+    ]
+  }
+}

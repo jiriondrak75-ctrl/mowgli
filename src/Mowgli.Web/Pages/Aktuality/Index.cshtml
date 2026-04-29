@@ -1,0 +1,41 @@
+﻿@page "/aktuality"
+@model Mowgli.Web.Pages.Aktuality.AktualityIndexModel
+@{
+    ViewData["Title"] = "Aktuality";
+}
+
+<div class="container py-5">
+    <h1 class="mb-4">Aktuality</h1>
+
+    <div class="row row-cols-1 g-3">
+        @foreach (var article in Model.Articles)
+        {
+            <div class="col">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <a asp-page="Detail" asp-route-slug="@article.Slug" class="text-decoration-none">@article.Title</a>
+                        </h5>
+                        <p class="text-muted small">@article.PublishedAt?.ToString("d. M. yyyy") &middot; @article.AuthorName</p>
+                        <p class="card-text">@article.Annotation</p>
+                        <a asp-page="Detail" asp-route-slug="@article.Slug" class="btn btn-sm btn-outline-primary">Číst více</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="mt-4">
+            <ul class="pagination">
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                        <a class="page-link" asp-page="Index" asp-route-page="@i">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</div>

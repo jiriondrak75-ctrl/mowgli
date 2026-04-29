@@ -1,0 +1,24 @@
+﻿@page "/aktuality/{slug}"
+@model Mowgli.Web.Pages.Aktuality.DetailModel
+@{
+    ViewData["Title"] = Model.Article?.Title ?? "Článek nenalezen";
+}
+
+<div class="container py-5" style="max-width:820px">
+    @if (Model.Article != null)
+    {
+        <h1>@Model.Article.Title</h1>
+        <p class="text-muted">
+            @Model.Article.AuthorName &middot;
+            @Model.Article.PublishedAt?.ToString("d. MMMM yyyy")
+        </p>
+        <p><em>@Model.Article.Annotation</em></p>
+        <hr />
+        @Html.Raw(Model.Article.ContentHtml)
+    }
+    else
+    {
+        <h2>Článek nenalezen</h2>
+        <a asp-page="Index" class="btn btn-outline-secondary mt-3">Zpět na aktuality</a>
+    }
+</div>

@@ -1,0 +1,98 @@
+﻿@page "/admin/articles"
+@model Mowgli.Admin.Pages.Articles.IndexModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Články";
+}
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="/admin/articles/create" class="btn btn-sm btn-primary">+ Nový článek</a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Název</th>
+                    <th>Autor</th>
+                    <th>Stav</th>
+                    <th>Vytvořeno</th>
+                    <th>Publikováno</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model.Articles)
+                {
+                    <tr>
+                        <td>@a.Title</td>
+                        <td class="text-muted small">@a.Author.DisplayName</td>
+                        <td>
+                            @if (a.IsPublished)
+                            {
+                                <span class="badge bg-success">Publikováno</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Koncept</span>
+                            }
+                        </td>
+                        <td class="text-muted small">@a.CreatedAt.ToString("d. M. yyyy")</td>
+                        <td class="text-muted small">@(a.PublishedAt?.ToString("d. M. yyyy") ?? "–")</td>
+                        <td class="text-end">
+                            <a href="/admin/articles/edit/@a.Id" class="btn btn-sm btn-outline-primary me-1">Editovat</a>
+                            <button type="button"
+                                    class="btn btn-sm @(a.IsPublished ? "btn-outline-secondary" : "btn-outline-success")"
+                                    onclick="togglePublish(@a.Id, @a.IsPublished.ToString().ToLower())">
+                                @(a.IsPublished ? "Skrýt" : "Publikovat")
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger ms-1"
+                                    onclick="deleteArticle(@a.Id, '@Html.Raw(Html.Encode(a.Title))')">Smazat</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="mt-3">
+        <ul class="pagination pagination-sm">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                    <a class="page-link" href="?page=@i">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}
+
+@section Scripts {
+<script>
+    const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+
+    async function togglePublish(id, isPublished) {
+        await fetch('/admin/articles/toggle-publish', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token },
+            body: JSON.stringify({ id, published: !isPublished })
+        });
+        location.reload();
+    }
+
+    async function deleteArticle(id, title) {
+        if (!confirm(`Smazat článek "${title}"?`)) return;
+        await fetch('/admin/articles/delete', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token },
+            body: JSON.stringify({ id })
+        });
+        location.reload();
+    }
+</script>
+@Html.AntiForgeryToken()
+}
