@@ -22,7 +22,13 @@
       "Bash(git -C \"d:/projekty/mowgliApi\" status)",
       "Bash(git init *)",
       "Bash(git remote *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git config *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Bash(git commit *)",
+      "PowerShell(Stop-Process -Name \"Mowgli.Api\" -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Name \"Mowgli.Admin\" -Force -ErrorAction SilentlyContinue)"
     ]
   }
 }
